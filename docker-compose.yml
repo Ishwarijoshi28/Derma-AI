@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  dermavision_app:
+    build: .
+    container_name: dermavision_ai_app
+    ports:
+      - "8501:8501"
+    volumes:
+      # Persist SQLite database and files
+      - ./dermavision.db:/app/dermavision.db
+    environment:
+      - PYTHONUNBUFFERED=1
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=${GROQ_MODEL:-qwen/qwen3.6-27b}
+    restart: unless-stopped
